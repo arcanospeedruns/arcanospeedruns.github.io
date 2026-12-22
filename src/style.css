@@ -27,7 +27,6 @@
   --aluminio: #c4c7c9;   /* páginas de projeto */
   --cinza-fundo: #cdd3d4; /* Portfólio e projetos: cinza frio, no tom do azul da logo */
   --azul-logo: #85ced1;  /* fundo da logo: Pantone 14-4812 Aqua Splash */
-  --azul-caneta: #1b3fb5; /* traço da logo */
   --amarelo-claro: #f3e594; /* Contato */
   --claro: #d9dcdd;
   --tinta: #000;
@@ -66,15 +65,15 @@ a { color: inherit; }
 }
 .topo-esq { display: flex; align-items: center; gap: 0.9rem; }
 
-/* logo (perfil com chapéu de mago): leva de volta à home */
+/* logo (chapéu de mago): leva de volta à home */
 .marca {
   display: inline-flex; align-items: center; gap: 0;
   padding: 0; border-radius: var(--raio-marca); overflow: hidden;
   font-family: "Satoshi"; font-weight: 900; font-size: 1.3rem; letter-spacing: 0.02em; line-height: 1;
   text-decoration: none;
-  background: var(--azul-logo); color: var(--azul-caneta);
+  background: var(--azul-logo); color: #fff;
 }
-.marca:hover { background: var(--azul-caneta); color: var(--azul-logo); }
+.marca:hover { outline: 2px solid var(--tinta); }
 .marca-logo { display: block; width: auto; height: 2.4em; margin-top: 0; flex: none; }
 
 /* páginas */

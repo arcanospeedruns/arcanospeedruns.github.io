@@ -43,7 +43,7 @@ BASE = f"""
 *{{box-sizing:border-box}}html,body{{margin:0}}
 body{{width:1200px;height:630px;overflow:hidden;position:relative}}
 .logo{{width:84px;height:84px;background:#85ced1;overflow:hidden;border-radius:22%;display:grid;place-items:center;flex:none}}
-.logo svg{{height:84px;width:auto;color:#1b3fb5}}
+.logo svg{{height:84px;width:auto;color:#fff}}
 .mono{{font-family:Departure;letter-spacing:.08em}}
 """
 
