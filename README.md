@@ -43,7 +43,7 @@ python3 ferramentas/conferir_links.py _site
 
 - **Texto de uma página:** edite `src/<página>.njk`. Texto traduzido fica em `{% tr %}português<!--en-->inglês{% endtr %}`; o que é igual nos dois idiomas fica fora. Título e descrição de cada idioma ficam em `meta:` no cabeçalho.
 - **Projeto no portfólio:** edite `src/_data/projetos.cjs` (cada texto tem `pt` e `en`).
-- **Currículo (PDF):** edite o texto em `ferramentas/curriculo.py` e rode `python3 ferramentas/curriculo.py` (precisa do Playwright com Chromium). Gera `src/curriculo.pdf` e `src/curriculo-en.pdf`, que ficam só no repositório: o site não publica nem linka.
+- **Currículo (PDF):** edite o texto em `ferramentas/curriculo.py` e rode `python3 ferramentas/curriculo.py` (precisa do Playwright com Chromium). Gera `src/curriculo.pdf` e `src/curriculo-en.pdf`, que ficam só no repositório. O botão do Contato baixa outro arquivo, `src/curriculo/Curriculo_Carlos_Gouveia.pdf`, sem telefone.
 - **Imagem de compartilhamento (prévia no Discord, WhatsApp etc.):** gerada sozinha a cada publicação por `ferramentas/og.py`, com o título de cada página. Para mudar o visual, edite os modelos nesse arquivo.
 - **Página nova:** copie o cabeçalho (front matter) de uma página parecida e ajuste `permalink`, `caminho` e o `meta:` com título e descrição em cada idioma.
 
