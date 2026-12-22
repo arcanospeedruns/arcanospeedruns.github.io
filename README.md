@@ -6,7 +6,7 @@ Portfólio de Carlos Gouveia, em português e inglês: <https://carlosgouveia.is
 
 - HTML, CSS e JavaScript sem framework. As animações (carpas em ASCII, onda de pontos, grade do portfólio) são desenhadas em `<canvas>`.
 - [Eleventy](https://www.11ty.dev/) monta as páginas a partir de modelos Nunjucks: o `<head>`, o topo, o menu e o seletor de idioma são escritos uma vez só, em `src/_includes/`.
-- Cada página tem um modelo só, com o português e o inglês lado a lado: `{% tr %}texto<!--en-->text{% endtr %}`. O Eleventy gera as duas versões (`/sobre.html` e `/en/sobre.html`).
+- Cada página tem um modelo só, com o português e o inglês lado a lado: `{% tr %}texto<!--en-->text{% endtr %}`. O Eleventy gera as duas versões (`/portfolio.html` e `/en/portfolio.html`).
 - Os cartões do portfólio já saem prontos no HTML e cada um leva direto para a página do projeto.
 - Cada arquivo CSS e JS ganha `?v=` com o hash do conteúdo na hora de gerar, então o navegador só baixa de novo o que mudou.
 - O GitHub Actions gera o site (inclusive o `empregos.js`, empacotado com o esbuild), confere os links internos e publica no GitHub Pages a cada push na `main`. Uma vez por semana outro fluxo confere os links externos.
@@ -21,7 +21,6 @@ src/
   _data/projetos.cjs   projetos do portfólio, em português e inglês
   _data/eleventyComputed.cjs   língua, título e descrição de cada versão
   index.njk            landing (carpas)        -> /          e /en/
-  sobre.njk            sobre                   -> /sobre.html e /en/sobre.html
   portfolio.njk        cartões dos projetos    -> /portfolio.html e /en/portfolio.html
   contato.njk          contato                 -> /contato.html e /en/contato.html
   projetos/*.njk       páginas de projeto

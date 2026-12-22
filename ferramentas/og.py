@@ -25,7 +25,7 @@ from playwright.sync_api import sync_playwright
 RAIZ_REPO = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
 FONTES = SITE / "fonts"
-GATO = re.search(r'<svg class="marca-gato".*?</svg>', (RAIZ_REPO / "src/_includes/topo.njk").read_text(), re.S).group(0)
+LOGO = re.search(r'<svg class="marca-logo".*?</svg>', (RAIZ_REPO / "src/_includes/topo.njk").read_text(), re.S).group(0)
 
 TEXTOS = {
     "pt-BR": {"cidade": "SÃO PAULO, BRASIL"},
@@ -42,8 +42,8 @@ BASE = f"""
 @font-face{{font-family:Departure;src:url({fonte('departure-mono.woff2')}) format("woff2")}}
 *{{box-sizing:border-box}}html,body{{margin:0}}
 body{{width:1200px;height:630px;overflow:hidden;position:relative}}
-.gato{{width:84px;height:84px;background:#ffd60a;border-radius:22%;display:grid;place-items:center;flex:none}}
-.gato svg{{height:56px;width:auto;color:#000}}
+.logo{{width:84px;height:84px;background:#ffd60a;border-radius:22%;display:grid;place-items:center;flex:none}}
+.logo svg{{height:78px;width:auto;color:#000}}
 .mono{{font-family:Departure;letter-spacing:.08em}}
 """
 
@@ -65,7 +65,7 @@ h1{{margin:0;font-family:Satoshi;font-weight:900;font-size:{tamanho}px;line-heig
 .base{{display:flex;justify-content:space-between;align-items:baseline;font-size:24px;letter-spacing:.14em}}
 .cidade{{font-size:20px;color:#2b2f33}}
 </style></head><body><div class="pontos"></div>
-<div class="topo"><div class="gato">{GATO}</div></div>
+<div class="topo"><div class="logo">{LOGO}</div></div>
 <div class="meio">{linha_nome}<h1>{grande}</h1></div>
 <div class="base mono"><span class="cidade">{t['cidade']}</span></div>
 </body></html>"""
@@ -76,7 +76,7 @@ def titulo_da_pagina(doc):
     m = re.search(r'<meta property="og:title" content="([^"]*)"', doc)
     partes = [x.strip() for x in html.unescape(m.group(1) if m else "Carlos Gouveia").split("|")]
     t = next((x for x in partes if x.lower() != "arcanospeedruns"), "Carlos Gouveia")
-    return "SOBRE MIM" if t.lower() in ("sobre", "sobre mim") else t.upper()
+    return t.upper()
 
 
 def main():

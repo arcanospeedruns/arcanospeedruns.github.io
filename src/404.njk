@@ -12,7 +12,7 @@ eleventyExcludeFromCollections: true
 <script>
   // endereços antigos do site levam para o lugar novo
   (function () {
-    var mudou = { "/dados.html": "/portfolio.html", "/landing.html": "/", "/hub.html": "/", "/projetos/psique.html": "/portfolio.html", "/en/projetos/psique.html": "/en/portfolio.html", "/prototipo/": "/portfolio.html", "/en/landing.html": "/en/", "/en/dados.html": "/en/portfolio.html" };
+    var mudou = { "/dados.html": "/portfolio.html", "/landing.html": "/", "/hub.html": "/", "/sobre.html": "/", "/en/sobre.html": "/en/", "/projetos/psique.html": "/portfolio.html", "/en/projetos/psique.html": "/en/portfolio.html", "/prototipo/": "/portfolio.html", "/en/landing.html": "/en/", "/en/dados.html": "/en/portfolio.html" };
     var novo = mudou[location.pathname];
     if (novo) location.replace(novo + location.hash);
   })();
