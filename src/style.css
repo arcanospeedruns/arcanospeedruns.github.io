@@ -27,7 +27,7 @@
   --aluminio: #c4c7c9;   /* páginas de projeto */
   --lilas-fundo: #ddd8ee; /* Portfólio e projetos */
   --azul-logo: #85ced1;  /* fundo da logo: Pantone 14-4812 Aqua Splash */
-  --vinho: #803d46; /* Contato */
+  --vinho: #bb7780; /* Contato */
   --claro: #d9dcdd;
   --tinta: #000;
   --cinza: #4d5257;
@@ -210,9 +210,9 @@ a { color: inherit; }
 }
 #onda[data-tela-cheia] { position: fixed; inset: 0; height: 100vh; height: 100dvh; opacity: 0.3; }
 
-/* ---------- 6. Contato (fundo vinho, letras brancas) ---------- */
-body.contato-cor { --onda-cor: 255,255,255; --onda-fundo: var(--vinho); background: var(--vinho); color: #fff; }
-.contato-cor .topo nav a[aria-current] { background: #fff; color: var(--vinho); }
+/* ---------- 6. Contato (fundo vinho claro) ---------- */
+body.contato-cor { --onda-cor: 0,0,0; --onda-fundo: var(--vinho); background: var(--vinho); color: #000; }
+.contato-cor .topo nav a[aria-current] { background: #000; color: var(--vinho); }
 
 .contato-pg {
   display: grid;
@@ -230,20 +230,20 @@ body.contato-cor { --onda-cor: 255,255,255; --onda-fundo: var(--vinho); backgrou
 .email { font-family: "Satoshi"; font-weight: 900; font-size: clamp(0.8rem, 4.4vw, 2.8rem); line-height: 1.05; text-decoration: none; border-bottom: 3px solid currentColor; overflow-wrap: anywhere; }
 .email:hover { background: var(--destaque); }
 .contato-cor .email { border-bottom-width: 4px; }
-.contato-cor .email:hover { background: #fff; color: var(--vinho); }
+.contato-cor .email:hover { background: #000; color: var(--vinho); }
 
 .canais { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid currentColor; }
 .canais li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid currentColor; }
 .canais .mono { color: var(--cinza); }
 .canais a { font-weight: 600; text-underline-offset: 3px; word-break: break-word; }
 .canais a:hover { background: var(--destaque); }
-.contato-cor .canais .mono { color: #f0dcdf; }
+.contato-cor .canais .mono { color: #000; }
 .baixar {
   display: inline-block; margin-top: 1.8rem; padding: 0.7rem 1rem 0.6rem; border: 1.5px solid var(--tinta); border-radius: var(--raio);
   background: var(--destaque); color: var(--tinta); font-size: 0.95rem; letter-spacing: 0.08em; text-decoration: none;
 }
 .baixar:hover, .baixar:focus-visible { background: #000; color: var(--destaque); }
-.contato-cor .canais a:hover { background: #fff; color: var(--vinho); }
+.contato-cor .canais a:hover { background: #000; color: var(--vinho); }
 
 @media (max-width: 860px) {
   .contato-pg { grid-template-columns: 1fr; }
