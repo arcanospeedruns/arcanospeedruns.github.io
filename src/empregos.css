@@ -26,7 +26,7 @@
 .busca { position: relative; }
 #achados { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0; list-style: none; background: #fff; border: 2px solid var(--tinta); border-radius: var(--raio-p); max-height: 60vh; overflow: auto; }
 #achados button { display: block; width: 100%; min-height: 44px; padding: 0.5rem 0.7rem; text-align: left; font: inherit; color: var(--tinta); background: none; border: 0; border-bottom: 1px solid var(--linha); cursor: pointer; }
-#achados button:hover, #achados button:focus-visible { background: var(--amarelo); }
+#achados button:hover, #achados button:focus-visible { background: var(--destaque); }
 #achados small, #rank small { font-weight: 500; opacity: 0.7; }
 .emp .nada { padding: 0.7rem; font-size: 0.95rem; }
 
@@ -48,7 +48,7 @@
 #dica span[data-sinal="neg"] { color: #fff; }
 #voltar { position: absolute; left: 0.7rem; top: 0.7rem; }
 #voltar, .emp .botao { min-height: 44px; padding: 0.5rem 0.9rem; font: inherit; font-weight: 600; font-size: 0.95rem; color: #fff; background: var(--tinta); border: 2px solid var(--tinta); border-radius: var(--raio-p); cursor: pointer; }
-#voltar:hover, .emp .botao:hover { background: var(--amarelo); color: var(--tinta); }
+#voltar:hover, .emp .botao:hover { background: var(--destaque); color: var(--tinta); }
 #legenda { list-style: none; margin: 0.7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.85rem; }
 #legenda li { display: flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
 #legenda i { width: 14px; height: 14px; border: 1px solid var(--tinta); flex: none; }
@@ -71,7 +71,7 @@
 .meses .col i[data-sinal="neg"] { background: #fff; border: 2px solid var(--pos); border-bottom: 0; box-sizing: border-box; }
 .meses .m { font-weight: 600; text-transform: uppercase; }
 .meses .n { font-size: 0.68rem; white-space: nowrap; }
-.meses li.atual .m { background: var(--amarelo); padding: 0 0.2rem; }
+.meses li.atual .m { background: var(--destaque); padding: 0 0.2rem; }
 .cartao-det .botao { margin-top: 0.9rem; width: 100%; }
 .rank-bloco h2 { margin: 0.9rem 0 0.5rem; font-size: 1.02rem; font-weight: 600; }
 #rank { list-style: none; margin: 0; padding: 0; }
