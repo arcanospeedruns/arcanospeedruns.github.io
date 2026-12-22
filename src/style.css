@@ -225,9 +225,7 @@ body.contato-amarelo { --onda-cor: 0,0,0; --onda-fundo: var(--amarelo-claro); ba
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .contato-amarelo .foto { border-width: 3px; background: #000; }
 
-.contato-info h1 { margin: 0; font-family: "Satoshi"; font-weight: 900; font-size: clamp(2.6rem, 7.4vw, 6.6rem); line-height: 0.92; letter-spacing: -0.02em; }
-.contato-info .papel { margin: 0.9rem 0 2rem; font-weight: 500; font-size: clamp(1rem, 1.6vw, 1.2rem); max-width: 44ch; }
-.contato-amarelo .contato-info .papel { font-weight: 600; }
+.contato-info h1 { margin: 0 0 1.8rem; font-family: "Satoshi"; font-weight: 900; font-size: clamp(2.6rem, 7.4vw, 6.6rem); line-height: 0.92; letter-spacing: -0.02em; }
 
 .email { font-family: "Satoshi"; font-weight: 900; font-size: clamp(0.8rem, 4.4vw, 2.8rem); line-height: 1.05; text-decoration: none; border-bottom: 3px solid var(--tinta); overflow-wrap: anywhere; }
 .email:hover { background: var(--destaque); }
