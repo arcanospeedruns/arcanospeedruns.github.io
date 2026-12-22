@@ -22,7 +22,7 @@ const projetos = [
   {
     id: "pdv",
     area: { pt: "Código", en: "Code" },
-    capa: { pt: "/projetos/pdv/capa.webp", en: "/projetos/pdv/capa-en.webp" },
+    capa: "/projetos/pdv/capa.webp",
     nome: { pt: "PONTO DE VENDA", en: "POINT OF SALE" },
     curto: "PDV",
     contexto: {
