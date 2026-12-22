@@ -4,10 +4,11 @@ const path = require("path");
 const crypto = require("crypto");
 
 module.exports = function (config) {
-  // arquivos que vão como estão (css, js, imagens, fontes); os PDFs do currículo ficam só no repositório
+  // arquivos que vão como estão (css, js, imagens, fontes); dos PDFs, só o currículo público de src/curriculo/
   for (const ext of ["css", "js", "webp", "jpg", "png", "svg", "woff2", "txt"]) {
     config.addPassthroughCopy(`src/**/*.${ext}`);
   }
+  config.addPassthroughCopy("src/curriculo/*.pdf");
   config.addPassthroughCopy("src/empregos-*.json"); // dados e malha do mapa do emprego
   // "/style.css" -> "/style.css?v=<hash do conteúdo>": o navegador só baixa de novo quando o arquivo muda
   const cache = new Map();
