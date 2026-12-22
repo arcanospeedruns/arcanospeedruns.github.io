@@ -1,6 +1,6 @@
 # arcanospeedruns.github.io
 
-Portfólio de Carlos Gouveia, product designer, em português e inglês: <https://carlosgouveia.is-a.dev>
+Site pessoal de Carlos Gouveia, em português e inglês: <https://carlosgouveia.is-a.dev>
 
 ## Como é feito
 
@@ -21,7 +21,8 @@ src/
   projetos/psique-app/, projetos/psique/, projetos/ruela/, projetos/twenty-one-pilots/   imagens
   antigas.njk            páginas curtas nos endereços antigos, que levam para o início
   404.njk                página de erro
-  fonts/, curriculo.pdf, curriculo-en.pdf, favicon, og.png
+  fonts/, favicon, og.png
+  curriculo.pdf, curriculo-en.pdf   currículos antigos, fora do site publicado
 ferramentas/conferir_links.py   confere href, src e âncoras do site gerado
 ferramentas/og.py               imagens de compartilhamento
 ferramentas/curriculo.py        gera os PDFs do currículo
@@ -40,7 +41,7 @@ python3 ferramentas/conferir_links.py _site
 
 - **Texto:** edite `src/index.njk`. Texto traduzido fica em `{% tr %}português<!--en-->inglês{% endtr %}`.
 - **Imagem de um projeto:** coloque o `.webp` em `src/projetos/<projeto>/` e acrescente uma linha `foto(...)` na seção do projeto em `index.njk`, com a largura, a altura e a descrição em cada idioma. Imagens dentro de `<div class="fileira">` ficam lado a lado com a mesma altura.
-- **Currículo (PDF):** edite `ferramentas/curriculo.py` e rode `python3 ferramentas/curriculo.py` (precisa do Playwright com Chromium).
+- **Currículo (PDF):** edite `ferramentas/curriculo.py` e rode `python3 ferramentas/curriculo.py` (precisa do Playwright com Chromium). O site não publica nem linka os PDFs.
 
 ## Fontes
 

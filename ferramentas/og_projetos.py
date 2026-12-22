@@ -57,9 +57,9 @@ def main():
             aba.screenshot(path=str(saida), type="jpeg", quality=86)
             print(saida.relative_to(RAIZ))
         for slug, npt, nen, lpt, len_, img, fundo, ajuste in PROJETOS:
-            foto(cartao(npt, lpt, img, fundo, ajuste, "Carlos Gouveia, product designer"), SRC / "compartilhar" / f"{slug}-pt.jpg")
-            foto(cartao(nen, len_, img, fundo, ajuste, "Carlos Gouveia, product designer"), SRC / "compartilhar" / f"{slug}-en.jpg")
-        foto(cartao("Protótipo", "App Psiquê: marcar a primeira sessão de terapia", "projetos/psique-app/tela-1-inicio.webp", "#e8e2f4", "capa", "Carlos Gouveia, product designer"), SRC / "og-prototipo.jpg")
+            foto(cartao(npt, lpt, img, fundo, ajuste, "Carlos Gouveia"), SRC / "compartilhar" / f"{slug}-pt.jpg")
+            foto(cartao(nen, len_, img, fundo, ajuste, "Carlos Gouveia"), SRC / "compartilhar" / f"{slug}-en.jpg")
+        foto(cartao("Protótipo", "App Psiquê: marcar a primeira sessão de terapia", "projetos/psique-app/tela-1-inicio.webp", "#e8e2f4", "capa", "Carlos Gouveia"), SRC / "og-prototipo.jpg")
         nav.close()
 
 if __name__ == "__main__":

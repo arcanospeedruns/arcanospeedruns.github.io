@@ -4,8 +4,8 @@ const path = require("path");
 const crypto = require("crypto");
 
 module.exports = function (config) {
-  // arquivos que vão como estão (css, js, imagens, fontes, pdf)
-  for (const ext of ["css", "js", "webp", "jpg", "png", "svg", "pdf", "woff2", "txt"]) {
+  // arquivos que vão como estão (css, js, imagens, fontes); os PDFs do currículo ficam só no repositório
+  for (const ext of ["css", "js", "webp", "jpg", "png", "svg", "woff2", "txt"]) {
     config.addPassthroughCopy(`src/**/*.${ext}`);
   }
   // "/style.css" -> "/style.css?v=<hash do conteúdo>": o navegador só baixa de novo quando o arquivo muda

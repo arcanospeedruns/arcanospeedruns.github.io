@@ -3,17 +3,17 @@ layout: base.njk
 pagination: { data: idiomas, size: 1, alias: idioma, addAllPagesToCollections: true }
 permalink: "{{ '/en' if idioma == 'en' }}/"
 caminho: "/"
-titulo: "Carlos Gouveia | Product designer"
-ogTitulo: "Carlos Gouveia | Product designer"
+titulo: "Carlos Gouveia"
+ogTitulo: "Carlos Gouveia"
 preload: ["/fonts/satoshi-900.woff2", "/fonts/switzer-500.woff2", "/fonts/switzer-400.woff2"]
 scripts: ["/site.js"]
 meta:
   pt:
-    descricao: "Portfólio de Carlos Gouveia, product designer em São Paulo: app de agendamento, identidades visuais e redesign de marca."
-    ogDescricao: "Product designer em São Paulo: app de agendamento, identidades visuais e redesign de marca."
+    descricao: "Site de Carlos Gouveia: projetos, código e contato."
+    ogDescricao: "Projetos, código e contato."
   en:
-    descricao: "Portfolio of Carlos Gouveia, product designer in São Paulo: a booking app, visual identities and a brand redesign."
-    ogDescricao: "Product designer in São Paulo: a booking app, visual identities and a brand redesign."
+    descricao: "Website of Carlos Gouveia: projects, code and contact."
+    ogDescricao: "Projects, code and contact."
 ---
 {#- uma imagem de prancha: --p é a proporção, usada pela fileira para igualar as alturas -#}
 {%- macro foto(idioma, arq, w, h, pt, en, classe="", tam="(max-width: 600px) 100vw, 50vw") -%}
@@ -25,7 +25,6 @@ meta:
 {%- set P = "/projetos/psique/" -%}
 {%- set A = "/projetos/psique-app/" -%}
 {%- set email = "arcanospeedruns@gmail.com" -%}
-{%- set cv = "/curriculo-en.pdf" if idioma == "en" else "/curriculo.pdf" -%}
 
 <main class="abertura">
   <div class="coluna">
@@ -45,7 +44,7 @@ meta:
     <div class="apresentacao">
       <div>
         <h1 class="nome">Carlos<br>Gouveia</h1>
-        <p class="cargo">Product designer</p>
+        <p class="sobre">{% tr %}Estudo Ciência da Computação na PUC-SP e sou formado em Análise e Desenvolvimento de Sistemas. Agora estou construindo um <a href="https://github.com/arcanospeedruns/pdv-fullstack">sistema de ponto de venda</a> em Python e PostgreSQL.<!--en-->I study Computer Science at PUC-SP and hold a degree in Systems Analysis and Development. Right now I am building a <a href="https://github.com/arcanospeedruns/pdv-fullstack">point of sale system</a> with Python and PostgreSQL.{% endtr %}</p>
       </div>
 
       <nav aria-label="{% tr %}Projetos<!--en-->Projects{% endtr %}">
@@ -60,7 +59,6 @@ meta:
         <li><a href="mailto:{{ email }}">E-mail</a></li>
         <li><a href="https://www.linkedin.com/in/carloslnly">LinkedIn</a></li>
         <li><a href="https://github.com/arcanospeedruns">GitHub</a></li>
-        <li><a href="{{ cv }}">{% tr %}Currículo<!--en-->Résumé{% endtr %}</a></li>
       </ul>
     </div>
   </div>

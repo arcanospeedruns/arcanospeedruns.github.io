@@ -49,7 +49,7 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 
 .apresentacao { display: flex; flex-direction: column; gap: 28px; }
 .apresentacao h1 { margin: 0; font-size: clamp(44px, 4.6vw, 76px); text-transform: uppercase; }
-.cargo { margin: 12px 0 0; font-size: clamp(20px, 1.6vw, 24px); font-weight: 500; line-height: 1.2; }
+.sobre { margin: 16px 0 0; max-width: 38ch; font-size: 17px; line-height: 1.45; }
 
 .projetos { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--tinta); }
 .projetos li { border-bottom: 1px solid var(--fio); }

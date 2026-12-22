@@ -36,8 +36,8 @@ GATO = ('<svg class="marca-gato" viewBox="36 18 136 154" aria-hidden="true"><mas
         'fill="currentColor"/></g></svg>')
 
 TEXTOS = {
-    "pt-BR": {"linha": "Product designer", "cidade": "São Paulo, Brasil"},
-    "en": {"linha": "Product designer", "cidade": "São Paulo, Brazil"},
+    "pt-BR": {"cidade": "São Paulo, Brasil"},
+    "en": {"cidade": "São Paulo, Brazil"},
 }
 
 def fonte(arquivo):
@@ -46,7 +46,7 @@ def fonte(arquivo):
 
 
 def cartao_site(titulo, t):
-    """Cartão 1200x630 no visual do site: gato, nome grande e Product designer à esquerda; à direita, uma tela do App Psiquê."""
+    """Cartão 1200x630 no visual do site: gato, nome grande e cidade à esquerda; à direita, uma tela do App Psiquê."""
     grande = "CARLOS<br>GOUVEIA" if titulo == "CARLOS GOUVEIA" else html.escape(titulo)
     trabalho = "data:image/webp;base64," + base64.b64encode((SITE / "projetos/psique-app/abertura-celular.webp").read_bytes()).decode()
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -63,7 +63,7 @@ h1{{margin:0;font-family:Satoshi;font-weight:900;font-size:118px;line-height:.9}
 </style></head><body>
 <div class="texto"><div class="gato">{GATO}</div>
 <h1>{grande}</h1>
-<div class="base"><span>{t['linha']}</span><span>{t['cidade']}</span></div></div>
+<div class="base"><span>{t['cidade']}</span></div></div>
 <div class="trabalho"></div>
 </body></html>"""
 
