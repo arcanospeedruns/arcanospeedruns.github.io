@@ -3,229 +3,30 @@ layout: base.njk
 pagination: { data: idiomas, size: 1, alias: idioma, addAllPagesToCollections: true }
 permalink: "{{ '/en' if idioma == 'en' }}/"
 caminho: "/"
-titulo: "Carlos Gouveia | Product designer"
-ogTitulo: "Carlos Gouveia | Product designer"
-preload: ["/fonts/satoshi-900.woff2", "/fonts/switzer-500.woff2", "/fonts/switzer-400.woff2"]
-scripts: ["/site.js"]
+titulo: "Carlos Gouveia"
+ogTitulo: "Carlos Gouveia"
+ogImagem: "/og.png"
+preload: ["/fonts/departure-mono.woff2", "/fonts/satoshi-900.woff2"]
+corpo: "landing-pg"
+scripts: ["/landing.js"]
+topo: "landing"
 meta:
   pt:
-    descricao: "Portfólio de Carlos Gouveia, product designer em São Paulo: app de agendamento, identidades visuais e redesign de marca."
-    ogDescricao: "Product designer em São Paulo: app de agendamento, identidades visuais e redesign de marca."
+    descricao: "Site de Carlos Gouveia: projetos e contato."
+    ogDescricao: "Site de Carlos Gouveia: projetos e contato."
   en:
-    descricao: "Portfolio of Carlos Gouveia, product designer in São Paulo: a booking app, visual identities and a brand redesign."
-    ogDescricao: "Product designer in São Paulo: a booking app, visual identities and a brand redesign."
+    descricao: "Website of Carlos Gouveia: projects and contact."
+    ogDescricao: "Website of Carlos Gouveia: projects and contact."
 ---
-{#- uma imagem de prancha: --p é a proporção, usada pela fileira para igualar as alturas -#}
-{%- macro foto(idioma, arq, w, h, pt, en, classe="", tam="(max-width: 600px) 100vw, 50vw") -%}
-{%- set conjunto = arq | srcset(w) -%}
-<img src="{{ arq }}"{% if conjunto %} srcset="{{ conjunto }}" sizes="{{ tam }}"{% endif %} width="{{ w }}" height="{{ h }}" alt="{{ en if idioma == 'en' else pt }}" loading="lazy" decoding="async" style="--p: {{ (w / h) | round(3) }}"{% if classe %} class="{{ classe }}"{% endif %}>
-{%- endmacro -%}
-{%- set R = "/projetos/ruela/" -%}
-{%- set T = "/projetos/twenty-one-pilots/" -%}
-{%- set P = "/projetos/psique/" -%}
-{%- set A = "/projetos/psique-app/" -%}
-{%- set email = "arcanospeedruns@gmail.com" -%}
-{%- set cv = "/curriculo-en.pdf" if idioma == "en" else "/curriculo.pdf" -%}
-
-<main class="abertura">
-  <div class="coluna">
-    <div class="coluna-topo">
-      <a class="marca" href="{{ '/en/' if idioma == 'en' else '/' }}" aria-label="Carlos Gouveia">
-        <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><rect width="200" height="200" fill="#ffd60a"/><path d="M48 140 C48 116 47 98 50 82 C53 62 56 44 59 31 Q61 22 68 28 C79 39 90 51 100 60 C106 64 114 64 120 62 C123 61 125 60 127 58 C134 48 141 38 146 30 Q151 22 154 31 C157 46 161 64 164 80 C167 98 166 118 166 140 C166 160 156 170 138 170 L76 170 C58 170 48 160 48 140 Z" transform="translate(104 0) scale(1.1 1) translate(-107 0)" fill="#000"/><g fill="#ffd60a"><ellipse cx="104" cy="112" rx="12" ry="17.5" transform="rotate(-5 104 112)"/><ellipse cx="143" cy="110" rx="8" ry="16" transform="rotate(-5 143 110)"/></g></svg>
-      </a>
-      <nav class="idioma" aria-label="{% tr %}Idioma<!--en-->Language{% endtr %}">
-        {%- if idioma == "en" -%}
-        <a href="{{ par }}" hreflang="pt-BR" lang="pt-BR">PT</a> / <span aria-current="true">EN</span>
-        {%- else -%}
-        <span aria-current="true">PT</span> / <a href="{{ par }}" hreflang="en" lang="en">EN</a>
-        {%- endif -%}
+  <canvas id="carpas" aria-hidden="true"></canvas>
+  {% include "topo.njk" %}
+  <main class="landing">
+    <h1 class="so-leitor">{% tr %}Carlos Gouveia: portfólio<!--en-->Carlos Gouveia: portfolio{% endtr %}</h1>
+    <div class="landing-centro">
+      <nav class="landing-nav mono" aria-label="{% tr %}Páginas<!--en-->Pages{% endtr %}">
+        <a href="portfolio.html">{% tr %}[ PORTFÓLIO ]<!--en-->[ PORTFOLIO ]{% endtr %}</a>
+        <a href="contato.html">{% tr %}[ CONTATO ]<!--en-->[ CONTACT ]{% endtr %}</a>
       </nav>
+      <p class="landing-nome mono">CARLOS GOUVEIA</p>
     </div>
-
-    <div class="apresentacao">
-      <div>
-        <h1 class="nome">Carlos<br>Gouveia</h1>
-        <p class="cargo">Product designer</p>
-      </div>
-
-      <nav aria-label="{% tr %}Projetos<!--en-->Projects{% endtr %}">
-        <ul class="projetos">
-          <li><a href="#psique" data-slide="0">Psiquê</a></li>
-          <li><a href="#ruela" data-slide="2">Ruela Discos</a></li>
-          <li><a href="#twenty-one-pilots" data-slide="3">twenty one pilots</a></li>
-        </ul>
-      </nav>
-
-      <ul class="contatos">
-        <li><a href="mailto:{{ email }}">E-mail</a></li>
-        <li><a href="https://www.linkedin.com/in/carloslnly">LinkedIn</a></li>
-        <li><a href="https://github.com/arcanospeedruns">GitHub</a></li>
-        <li><a href="{{ cv }}">{% tr %}Currículo<!--en-->Résumé{% endtr %}</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <a class="moldura" href="#psique" aria-label="{% tr %}Abrir o projeto Psiquê, app<!--en-->Open the Psiquê project, app{% endtr %}" data-rotulos='{% tr %}["Abrir o projeto Psiquê, app","Abrir o projeto Psiquê, identidade","Abrir o projeto Ruela Discos","Abrir o projeto twenty one pilots"]<!--en-->["Open the Psiquê project, app","Open the Psiquê project, identity","Open the Ruela Discos project","Open the twenty one pilots project"]{% endtr %}'>
-    {#- só a primeira imagem baixa com a página; as outras, o site.js carrega depois (data-srcset) -#}
-    <div class="slide atual"><picture><source media="(max-width: 860px)" srcset="{{ A }}abertura-celular.webp"><img src="{{ A }}abertura.webp" srcset="{{ A }}abertura-1200.webp 1200w, {{ A }}abertura.webp 2400w" sizes="73vw" width="2400" height="1800" alt="" fetchpriority="high"></picture></div>
-    <div class="slide"><img data-srcset="{{ P }}mockup-placa-1200.webp 1200w, {{ P }}mockup-placa.webp 2160w" sizes="(max-width: 860px) 100vw, 73vw" width="2160" height="1620" alt=""></div>
-    <div class="slide" style="background: #0d0d0d"><img class="capa" data-srcset="{{ R }}capa-ultimo-onibus-800.webp 800w, {{ R }}capa-ultimo-onibus.webp 1400w" sizes="(max-width: 860px) 78vw, 40vw" width="1400" height="1400" alt=""></div>
-    <div class="slide" style="background: #2e0f45"><img class="capa" data-srcset="{{ T }}capa-800.webp 800w, {{ T }}capa.webp 1400w" sizes="(max-width: 860px) 78vw, 40vw" width="1400" height="1400" alt=""></div>
-  </a>
-</main>
-
-{#- ================= PSIQUÊ: APP E IDENTIDADE ================= #}
-{#- um projeto só, com duas abas; #psique abre o app, #psique-identidade abre a identidade (#psique-app continua valendo) -#}
-<section class="projeto" id="psique" aria-labelledby="t-psique">
-  <div class="projeto-dentro">
-    <p class="fechar"><span>Psiquê</span><a href="#">{% tr %}Fechar<!--en-->Close{% endtr %}</a></p>
-    <div class="cabeca">
-      <h2 class="nome" id="t-psique" tabindex="-1">Psiquê</h2>
-      <p>{% tr %}Uma clínica de psicologia, de ponta a ponta: o app para marcar a primeira sessão e a identidade visual que ele usa.<!--en-->A psychology clinic, end to end: the app for booking a first session and the visual identity it uses.{% endtr %}</p>
-    </div>
-    <div class="abas" role="tablist" aria-label="Psiquê">
-      <button type="button" role="tab" id="aba-app" aria-controls="psique-app" aria-selected="true" data-hash="psique">{% tr %}App de agendamento<!--en-->Booking app{% endtr %}</button>
-      <button type="button" role="tab" id="aba-identidade" aria-controls="psique-identidade" aria-selected="false" tabindex="-1" data-hash="psique-identidade">{% tr %}Identidade visual<!--en-->Visual identity{% endtr %}</button>
-    </div>
-
-    <div class="aba-painel" role="tabpanel" id="psique-app" aria-labelledby="aba-app">
-    <p class="intro">{% tr %}Quem procura terapia pode chegar inseguro e desistir no caminho: a meta é marcar a primeira sessão em menos de um minuto.<!--en-->People looking for therapy may arrive unsure and give up along the way: the goal is to book a first session in under a minute.{% endtr %}</p>
-    <ol class="fluxo">
-      <li><strong>{% tr %}Início<!--en-->Home{% endtr %}</strong>{% tr %}Sem login: um botão para agendar e o valor à vista.<!--en-->No login: one button to book, with the price up front.{% endtr %}</li>
-      <li><strong>{% tr %}Com quem<!--en-->Who{% endtr %}</strong>{% tr %}O próximo horário livre de cada profissional. Quem não sabe escolher responde 3 perguntas.<!--en-->Each therapist's next free slot. Unsure? Answer 3 questions.{% endtr %}</li>
-      <li><strong>{% tr %}Quando<!--en-->When{% endtr %}</strong>{% tr %}Online ou no consultório, horários livres, valor e regra de cancelamento já à vista.<!--en-->Online or in person, free slots, price and cancellation rule in plain sight.{% endtr %}</li>
-      <li><strong>{% tr %}Seus dados<!--en-->Your details{% endtr %}</strong>{% tr %}Só nome e celular, com código por SMS. Antes disso, nada de cadastro.<!--en-->Just a name and phone number, with an SMS code. No sign-up before this.{% endtr %}</li>
-      <li><strong>{% tr %}Confirmar<!--en-->Confirm{% endtr %}</strong>{% tr %}Resumo, valor, regra de cancelamento e Pix ou pagamento no dia.<!--en-->Summary, price, cancellation rule, and Pix or pay on the day.{% endtr %}</li>
-    </ol>
-
-    <h3 class="grupo">{% tr %}Uma dúvida por tela, e o cadastro só no fim.<!--en-->One question per screen, and sign-up only at the end.{% endtr %}</h3>
-    <p class="prototipo"><a href="/prototipo/">{% tr %}Testar o protótipo navegável<!--en-->Try the clickable prototype (in Portuguese){% endtr %}</a></p>
-    <div class="telas" role="region" tabindex="0" aria-label="{% tr %}Telas do app<!--en-->App screens{% endtr %}">
-      {{ foto(idioma, A + "tela-1-inicio.webp", 780, 1688, "Início: dá para ver profissionais e horários sem cadastro", "Home: browse therapists and times without signing up", tam="(max-width: 600px) 320px, 30vw") | safe }}
-      {{ foto(idioma, A + "tela-2-profissional.webp", 780, 1688, "Lista de profissionais com o próximo horário livre de cada profissional e o atalho Não sei escolher", "List of therapists with each one's next free slot and a Help me choose shortcut", tam="(max-width: 600px) 320px, 30vw") | safe }}
-      {{ foto(idioma, A + "tela-3-horario.webp", 780, 1688, "Escolha do horário: online ou no consultório, dias com hoje marcado, valor e regra de cancelamento", "Picking a time: online or in person, today marked, price and cancellation rule", tam="(max-width: 600px) 320px, 30vw") | safe }}
-      {{ foto(idioma, A + "tela-4-cadastro.webp", 780, 1688, "Seus dados: só nome e celular, com código por SMS, ou entrar com Google", "Your details: just name and phone, with an SMS code, or continue with Google", tam="(max-width: 600px) 320px, 30vw") | safe }}
-      {{ foto(idioma, A + "tela-5-confirmar.webp", 780, 1688, "Confirmar: resumo, regra de cancelamento para sessão de hoje e forma de pagamento", "Confirm: summary, the cancellation rule for a same-day session and payment method", tam="(max-width: 600px) 320px, 30vw") | safe }}
-      {{ foto(idioma, A + "tela-6-agendado.webp", 780, 1688, "Sessão agendada, com o pagamento confirmado e os lembretes", "Session booked, with payment confirmed and reminders", tam="(max-width: 600px) 320px, 30vw") | safe }}
-    </div>
-
-    <h3 class="grupo">{% tr %}O próximo horário livre já aparece na lista: comparar três profissionais passa de 6 toques para nenhum.<!--en-->The next free slot shows right in the list: comparing three therapists goes from 6 taps to none.{% endtr %}</h3>
-    <div class="decisao">
-      <figure>
-        {{ foto(idioma, A + "lista-antes.webp", 1280, 840, "Primeira ideia: lista só com nome e abordagem, e um link Ver agenda em cada profissional", "First idea: a list with name and approach only, and a See calendar link for each therapist") | safe }}
-        <figcaption>{% tr %}Primeira ideia: para comparar horários, é preciso abrir a agenda de cada profissional e voltar.<!--en-->First idea: to compare times you have to open each therapist's calendar and go back.{% endtr %}</figcaption>
-      </figure>
-      <figure>
-        {{ foto(idioma, A + "lista-depois.webp", 1280, 840, "Versão final: cada profissional já mostra o próximo horário livre", "Final version: each therapist shows the next free slot", classe="destaque") | safe }}
-        <figcaption>{% tr %}Versão final. O risco é escolher pela agenda e não pela abordagem, por isso o Não sei escolher fica logo abaixo. Meta para o teste com pessoas: 7 de cada 10 vão da lista até Confirmar em menos de um minuto.<!--en-->Final version. The risk is choosing by calendar rather than approach, so Help me choose sits right below. Goal for testing with people: 7 in 10 go from the list to Confirm in under a minute.{% endtr %}</figcaption>
-      </figure>
-    </div>
-
-    </div>
-
-    <div class="aba-painel" role="tabpanel" id="psique-identidade" aria-labelledby="aba-identidade" hidden>
-    <p class="intro">{% tr %}Releitura conceitual de um trabalho que fiz para uma cliente.<!--en-->A conceptual reworking of a project I made for a client.{% endtr %}</p>
-    <div class="sangria">
-      {{ foto(idioma, P + "mockup-placa.webp", 2160, 1620, "Placa bandeira roxa da Psiquê na fachada, com a borboleta amarela e o nome", "Psiquê's purple blade sign on the building, with the yellow butterfly and the name", "alta", "100vw") | safe }}
-      {{ foto(idioma, P + "marca.webp", 2160, 1350, "Marca da Psiquê: a borboleta e o nome, cores e tipografia", "Psiquê brand: the butterfly and the name, colors and type", tam="100vw") | safe }}
-    </div>
-
-    <h3 class="grupo">{% tr %}Um folder explica a terapia antes da primeira consulta. No Instagram, cada post é um convite curto para conversar.<!--en-->A leaflet explains therapy before the first session. On Instagram, each post is a short invitation to talk.{% endtr %}</h3>
-    <div class="sangria">
-      <div class="fileira">
-        {{ foto(idioma, P + "mockup-folder.webp", 2160, 1620, "Folder da Psiquê, aberto e fechado, visto de cima", "Psiquê leaflet, open and closed, seen from above") | safe }}
-        {{ foto(idioma, P + "mockup-instagram.webp", 2160, 1620, "Perfil da Psiquê no Instagram, em um celular", "Psiquê's Instagram profile on a phone") | safe }}
-      </div>
-    </div>
-
-    <h3 class="grupo">{% tr %}O manual fixa as cores, a tipografia e o tamanho mínimo da borboleta.<!--en-->The guidelines set the colors, the type and the butterfly's minimum size.{% endtr %}</h3>
-    <div class="sangria">
-      {{ foto(idioma, P + "miv-especificacoes.webp", 2160, 1350, "Página do manual com códigos de cor, hierarquia tipográfica, redução mínima e versões em uma cor", "Guidelines page with color codes, type hierarchy, minimum size and one-color versions", tam="100vw") | safe }}
-    </div>
-
-    </div>
-
-    <a class="proximo nome" href="#ruela">{% tr %}Próximo: Ruela Discos<!--en-->Next: Ruela Discos{% endtr %}</a>
-  </div>
-</section>
-
-{#- ================= RUELA DISCOS ================= #}
-<section class="projeto" id="ruela" aria-labelledby="t-ruela">
-  <div class="projeto-dentro">
-    <p class="fechar"><span>Ruela Discos</span><a href="#">{% tr %}Fechar<!--en-->Close{% endtr %}</a></p>
-    <div class="cabeca">
-      <h2 class="nome" id="t-ruela" tabindex="-1">Ruela Discos</h2>
-      <p>{% tr %}Identidade de um selo musical fictício de São Paulo: marca, capas, cartaz de festa e post de lançamento.<!--en-->Identity for a fictional São Paulo record label: logo, covers, party poster and release post.{% endtr %}</p>
-    </div>
-    <div class="sangria">
-      {{ foto(idioma, R + "marca.webp", 2400, 1600, "Marca Ruela Discos: RUELA num retângulo preto sobre laranja", "Ruela Discos logo: RUELA in a black rectangle on orange", "alta", "100vw") | safe }}
-    </div>
-
-    <h3 class="grupo">{% tr %}Cada lançamento leva a etiqueta do selo e um número de catálogo.<!--en-->Every release carries the label's mark and a catalog number.{% endtr %}</h3>
-    <div class="sangria">
-      <div class="fileira">
-        {{ foto(idioma, R + "capa-vao-livre.webp", 1400, 1400, "Capa de Vão livre, do Coletivo Vão, número 003", "Cover of Vão livre by Coletivo Vão, number 003") | safe }}
-        {{ foto(idioma, R + "capa-sem-freio.webp", 1400, 1400, "Capa de Sem freio, de Bento Sol, número 002", "Cover of Sem freio by Bento Sol, number 002") | safe }}
-        {{ foto(idioma, R + "capa-ultimo-onibus.webp", 1400, 1400, "Capa do EP Último ônibus, de Mira Lume, número 001", "Cover of the EP Último ônibus by Mira Lume, number 001") | safe }}
-      </div>
-    </div>
-
-    <h3 class="grupo">{% tr %}A mesma tipografia condensada vai do cartaz da festa ao post de lançamento.<!--en-->The same condensed typeface runs from the party poster to the release post.{% endtr %}</h3>
-    <div class="sangria">
-      <div class="fileira">
-        {{ foto(idioma, R + "cartaz.webp", 1400, 1980, "Cartaz da festa Ruela Noite 01", "Poster for the Ruela Noite 01 party") | safe }}
-        {{ foto(idioma, R + "post.webp", 1400, 1750, "Post de lançamento de Vão livre", "Release post for Vão livre") | safe }}
-      </div>
-    </div>
-
-    <a class="proximo nome" href="#twenty-one-pilots">{% tr %}Próximo: twenty one pilots<!--en-->Next: twenty one pilots{% endtr %}</a>
-  </div>
-</section>
-
-{#- ================= TWENTY ONE PILOTS ================= #}
-<section class="projeto" id="twenty-one-pilots" aria-labelledby="t-top">
-  <div class="projeto-dentro">
-    <p class="fechar"><span>twenty one pilots</span><a href="#">{% tr %}Fechar<!--en-->Close{% endtr %}</a></p>
-    <div class="cabeca">
-      <h2 class="nome" id="t-top" tabindex="-1">twenty one pilots</h2>
-      <p>{% tr %}Redesign conceitual da identidade da banda para um disco fictício, Tailwind: marca, manual, papelaria, marketing e brindes. Projeto acadêmico não oficial, sem vínculo com a banda.<!--en-->Conceptual redesign of the band's identity for a fictional album, Tailwind: logo, guidelines, stationery, marketing and merch. Unofficial academic project, not affiliated with the band.{% endtr %}</p>
-    </div>
-    <div class="sangria">
-      <div class="fileira">
-        {{ foto(idioma, T + "capa.webp", 1400, 1400, "Capa de Tailwind: foto em preto e branco de um músico tocando baixo, sobre verde-lima, com o avião de papel atrás", "Tailwind cover: black and white photo of a musician playing bass against lime green, with the paper plane behind him") | safe }}
-        {{ foto(idioma, T + "conceito.webp", 2400, 1500, "Conceito: o avião de papel feito de duas asas, ao lado do nome da banda", "Concept: the paper plane made of two wings, next to the band's name") | safe }}
-      </div>
-    </div>
-
-    <h3 class="grupo">{% tr %}Um avião de papel de duas asas: sem motor, só voa com alguém dando impulso.<!--en-->A paper plane made of two wings: with no engine, it only flies when someone gives it a push.{% endtr %}</h3>
-    <div class="sangria">
-      {{ foto(idioma, T + "logo.webp", 2400, 1500, "Logo horizontal, empilhado e só o símbolo", "Horizontal logo, stacked logo and symbol only", tam="100vw") | safe }}
-    </div>
-
-    <h3 class="grupo">{% tr %}Manual, papelaria, marketing e brindes seguem o mesmo sistema: o avião, quatro cores e duas fontes.<!--en-->Guidelines, stationery, marketing and merch follow one system: the plane, four colors and two typefaces.{% endtr %}</h3>
-    <div class="sangria">
-      <div class="fileira">
-        {{ foto(idioma, T + "miv-cores.webp", 2400, 1500, "Manual: paleta e códigos de cor", "Guidelines: palette and color codes") | safe }}
-        {{ foto(idioma, T + "miv-tipografia.webp", 2400, 1500, "Manual: tipografia", "Guidelines: typography") | safe }}
-      </div>
-      {{ foto(idioma, T + "miv-grafismo.webp", 2400, 1500, "Manual: grafismos", "Guidelines: graphic patterns", tam="100vw") | safe }}
-      <div class="fileira">
-        {{ foto(idioma, T + "timbrado.webp", 1400, 1980, "Papel timbrado A4", "A4 letterhead") | safe }}
-        {{ foto(idioma, T + "envelope-saco.webp", 1400, 1977, "Envelope saco verde-lima com o avião de papel", "Lime large envelope with the paper plane") | safe }}
-      </div>
-      {{ foto(idioma, T + "cartao.webp", 2400, 774, "Cartão de visita: frente com o avião de papel, verso com os contatos", "Business card: paper plane on the front, contact details on the back", tam="100vw") | safe }}
-      <div class="fileira">
-        {{ foto(idioma, T + "mkt-anuncio.webp", 1400, 1834, "Anúncio de revista do disco Tailwind", "Magazine ad for the album Tailwind") | safe }}
-        {{ foto(idioma, T + "mkt-banner.webp", 1200, 3000, "Banner roll-up da Tailwind tour, com as datas", "Tailwind tour roll-up banner, with the dates") | safe }}
-        {{ foto(idioma, T + "mkt-takeone.webp", 1200, 1145, "Take-one com o disco e as datas no Brasil, frente e verso", "Take-one flyer with the album and Brazil dates, front and back") | safe }}
-      </div>
-      <div class="fileira">
-        {{ foto(idioma, T + "brinde-camiseta-capa.webp", 1400, 2499, "Camiseta preta com a capa do disco", "Black T-shirt with the album cover") | safe }}
-        {{ foto(idioma, T + "brinde-caneca.webp", 1400, 1619, "Caneca branca com o símbolo e o nome do disco", "White mug with the symbol and the album name") | safe }}
-      </div>
-    </div>
-
-    <a class="proximo nome" href="#psique">{% tr %}Próximo: Psiquê<!--en-->Next: Psiquê{% endtr %}</a>
-  </div>
-</section>
-
+  </main>

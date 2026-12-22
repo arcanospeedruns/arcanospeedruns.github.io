@@ -1,30 +1,33 @@
 # arcanospeedruns.github.io
 
-Portfólio de Carlos Gouveia, product designer, em português e inglês: <https://carlosgouveia.is-a.dev>
+Portfólio de Carlos Gouveia, em português e inglês: <https://carlosgouveia.is-a.dev>
 
 ## Como é feito
 
-- Uma página só. A abertura mostra os quatro projetos (App Psiquê, Psiquê, Ruela Discos e twenty one pilots); a imagem dá uma volta pelos quatro e, ao clicar nela ou no nome, a área do projeto sobe por cima.
-- Cada projeto tem endereço próprio (`/#psique-app`, `/#psique`, `/#ruela`, `/#twenty-one-pilots`), então dá para mandar o link direto e o botão voltar do navegador fecha a área. Sem JavaScript, os projetos aparecem um embaixo do outro.
-- HTML, CSS e JavaScript sem framework. [Eleventy](https://www.11ty.dev/) gera a versão em português (`/`) e a em inglês (`/en/`) a partir de um modelo só: `{% tr %}texto<!--en-->text{% endtr %}`.
-- As peças dos projetos são imagens WebP exportadas dos canvas de design, em `src/projetos/<projeto>/`, com versões menores (`-800`, `-1200`) que o navegador escolhe pelo `srcset`.
-- O GitHub Actions gera o site, cria as imagens de compartilhamento, confere os links internos e publica no GitHub Pages a cada push na `main`. Uma vez por semana outro fluxo confere os links externos.
+- HTML, CSS e JavaScript sem framework. As animações (carpas em ASCII, onda de pontos, grade do portfólio) são desenhadas em `<canvas>`.
+- [Eleventy](https://www.11ty.dev/) monta as páginas a partir de modelos Nunjucks: o `<head>`, o topo, o menu e o seletor de idioma são escritos uma vez só, em `src/_includes/`.
+- Cada página tem um modelo só, com o português e o inglês lado a lado: `{% tr %}texto<!--en-->text{% endtr %}`. O Eleventy gera as duas versões (`/portfolio.html` e `/en/portfolio.html`).
+- Os cartões do portfólio já saem prontos no HTML e cada um leva direto para a página do projeto.
+- Cada arquivo CSS e JS ganha `?v=` com o hash do conteúdo na hora de gerar, então o navegador só baixa de novo o que mudou.
+- O GitHub Actions gera o site (inclusive o `empregos.js`, empacotado com o esbuild), confere os links internos e publica no GitHub Pages a cada push na `main`. Uma vez por semana outro fluxo confere os links externos.
 
 ## Estrutura
 
 ```
 src/
-  index.njk              a página (abertura e os quatro projetos)   -> / e /en/
-  style.css, site.js     visual e comportamento da página
-  _includes/base.njk     <head> e scripts
-  _data/                 endereço do site e idiomas
-  projetos/psique-app/, projetos/psique/, projetos/ruela/, projetos/twenty-one-pilots/   imagens
-  antigas.njk            páginas curtas nos endereços antigos, que levam para o início
-  404.njk                página de erro
-  fonts/, curriculo.pdf, curriculo-en.pdf, favicon, og.png
+  _includes/base.njk   <head>, scripts e seletor de idioma
+  _includes/topo.njk   topo com o nome, o idioma e o menu
+  _data/site.json      endereço do site e textos do menu em cada idioma
+  _data/projetos.cjs   projetos do portfólio, em português e inglês
+  _data/eleventyComputed.cjs   língua, título e descrição de cada versão
+  index.njk            landing (carpas)        -> /          e /en/
+  portfolio.njk        cartões dos projetos    -> /portfolio.html e /en/portfolio.html
+  contato.njk          contato                 -> /contato.html e /en/contato.html
+  projetos/*.njk       páginas de projeto
+  empregos.njk         mapa do emprego (CAGED) -> /empregos.html (dados: ferramentas/empregos.py)
+  404.njk, sitemap.njk, robots.txt
+  *.css, *.js, fonts/, projetos/*/ imagens
 ferramentas/conferir_links.py   confere href, src e âncoras do site gerado
-ferramentas/og.py               imagens de compartilhamento
-ferramentas/curriculo.py        gera os PDFs do currículo
 ```
 
 ## Rodar no computador
@@ -32,16 +35,18 @@ ferramentas/curriculo.py        gera os PDFs do currículo
 ```
 npm ci
 npm run dev      # abre em http://localhost:8080 e recarrega ao salvar
-npm run build    # gera o site em _site/
+npm run build    # gera o empregos.js e o site em _site/
 python3 ferramentas/conferir_links.py _site
 ```
 
 ## Mudanças comuns
 
-- **Texto:** edite `src/index.njk`. Texto traduzido fica em `{% tr %}português<!--en-->inglês{% endtr %}`.
-- **Imagem de um projeto:** coloque o `.webp` em `src/projetos/<projeto>/` e acrescente uma linha `foto(...)` na seção do projeto em `index.njk`, com a largura, a altura e a descrição em cada idioma. Imagens dentro de `<div class="fileira">` ficam lado a lado com a mesma altura.
-- **Currículo (PDF):** edite `ferramentas/curriculo.py` e rode `python3 ferramentas/curriculo.py` (precisa do Playwright com Chromium).
+- **Texto de uma página:** edite `src/<página>.njk`. Texto traduzido fica em `{% tr %}português<!--en-->inglês{% endtr %}`; o que é igual nos dois idiomas fica fora. Título e descrição de cada idioma ficam em `meta:` no cabeçalho.
+- **Projeto no portfólio:** edite `src/_data/projetos.cjs` (cada texto tem `pt` e `en`).
+- **Currículo (PDF):** edite o texto em `ferramentas/curriculo.py` e rode `python3 ferramentas/curriculo.py` (precisa do Playwright com Chromium). Gera `src/curriculo.pdf` e `src/curriculo-en.pdf`, que ficam só no repositório: o site não publica nem linka.
+- **Imagem de compartilhamento (prévia no Discord, WhatsApp etc.):** gerada sozinha a cada publicação por `ferramentas/og.py`, com o título de cada página. Para mudar o visual, edite os modelos nesse arquivo.
+- **Página nova:** copie o cabeçalho (front matter) de uma página parecida e ajuste `permalink`, `caminho` e o `meta:` com título e descrição em cada idioma.
 
 ## Fontes
 
-Satoshi e Switzer ([Fontshare](https://www.fontshare.com), ITF Free Font License).
+Satoshi e Switzer ([Fontshare](https://www.fontshare.com), ITF Free Font License) e Departure Mono (SIL OFL).
