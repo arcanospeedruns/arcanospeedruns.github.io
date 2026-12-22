@@ -26,8 +26,8 @@ const projetos = [
     nome: { pt: "PONTO DE VENDA", en: "POINT OF SALE" },
     curto: "PDV",
     contexto: {
-      pt: "Sistema de ponto de venda com API em Python e PostgreSQL. Já tem produtos e estoque; caixa, vendas e a tela em React são os próximos passos.",
-      en: "Point of sale system with a Python and PostgreSQL API. Products and stock are done; cash register, sales and the React screen come next.",
+      pt: "Sistema de ponto de venda com API em Python e PostgreSQL. Produtos, estoque, caixa e vendas já funcionam; a tela em React é o próximo passo.",
+      en: "Point of sale system with a Python and PostgreSQL API. Products, stock, cash register and sales already work; the React interface comes next.",
     },
     status: "andamento",
     stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "pytest"],
