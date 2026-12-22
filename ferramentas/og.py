@@ -7,7 +7,7 @@ Para cada página que usa a imagem padrão (/og.png), desenha um cartão 1200x63
 no visual do site, com o título daquela página, salva em _site/og/<página>.png
 e troca o og:image da página por esse arquivo com ?v=<hash>. Como o endereço
 muda quando a imagem muda, Discord, WhatsApp e LinkedIn buscam a versão nova.
-Páginas com outra imagem ficam como estão.
+Páginas com imagem própria (projetos do portfólio) ficam como estão.
 
 Precisa do Playwright com Chromium:
     pip install playwright && python -m playwright install --with-deps chromium
@@ -25,19 +25,11 @@ from playwright.sync_api import sync_playwright
 RAIZ_REPO = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else "_site").resolve()
 FONTES = SITE / "fonts"
-# gato da marca (o mesmo do canto do site), em preto com os olhos vazados
-GATO = ('<svg class="marca-gato" viewBox="36 18 136 154" aria-hidden="true"><mask id="olhos-gato">'
-        '<rect x="0" y="0" width="200" height="200" fill="#fff"/><g fill="#000">'
-        '<ellipse cx="104" cy="112" rx="12" ry="17.5" transform="rotate(-5 104 112)"/>'
-        '<ellipse cx="143" cy="110" rx="8" ry="16" transform="rotate(-5 143 110)"/></g></mask>'
-        '<g mask="url(#olhos-gato)"><path d="M48 140 C48 116 47 98 50 82 C53 62 56 44 59 31 Q61 22 68 28 C79 39 90 51 100 60 '
-        'C106 64 114 64 120 62 C123 61 125 60 127 58 C134 48 141 38 146 30 Q151 22 154 31 C157 46 161 64 164 80 C167 98 166 118 '
-        '166 140 C166 160 156 170 138 170 L76 170 C58 170 48 160 48 140 Z" transform="translate(104 0) scale(1.1 1) translate(-107 0)" '
-        'fill="currentColor"/></g></svg>')
+GATO = re.search(r'<svg class="marca-gato".*?</svg>', (RAIZ_REPO / "src/_includes/topo.njk").read_text(), re.S).group(0)
 
 TEXTOS = {
-    "pt-BR": {"cidade": "São Paulo, Brasil"},
-    "en": {"cidade": "São Paulo, Brazil"},
+    "pt-BR": {"cidade": "SÃO PAULO, BRASIL"},
+    "en": {"cidade": "SÃO PAULO, BRAZIL"},
 }
 
 def fonte(arquivo):
@@ -45,35 +37,46 @@ def fonte(arquivo):
     return "data:font/woff2;base64," + base64.b64encode((FONTES / arquivo).read_bytes()).decode()
 
 
-def cartao_site(titulo, t):
-    """Cartão 1200x630 no visual do site: gato, nome grande e cidade à esquerda; à direita, uma tela do App Psiquê."""
-    grande = "CARLOS<br>GOUVEIA" if titulo == "CARLOS GOUVEIA" else html.escape(titulo)
-    trabalho = "data:image/webp;base64," + base64.b64encode((SITE / "projetos/psique-app/abertura-celular.webp").read_bytes()).decode()
-    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+BASE = f"""
 @font-face{{font-family:Satoshi;font-weight:900;src:url({fonte('satoshi-900.woff2')}) format("woff2")}}
-@font-face{{font-family:Switzer;font-weight:500;src:url({fonte('switzer-500.woff2')}) format("woff2")}}
+@font-face{{font-family:Departure;src:url({fonte('departure-mono.woff2')}) format("woff2")}}
 *{{box-sizing:border-box}}html,body{{margin:0}}
-body{{width:1200px;height:630px;overflow:hidden;background:#e6e7e8;color:#000;display:grid;grid-template-columns:1fr 430px;font-family:Switzer}}
-.texto{{padding:56px 56px 52px 64px;display:flex;flex-direction:column;justify-content:space-between}}
-.trabalho{{background:url({trabalho}) center/cover}}
-.gato{{width:84px;height:84px;background:#ffd60a;display:grid;place-items:center}}
+body{{width:1200px;height:630px;overflow:hidden;position:relative}}
+.gato{{width:84px;height:84px;background:#ffd60a;border-radius:22%;display:grid;place-items:center;flex:none}}
 .gato svg{{height:56px;width:auto;color:#000}}
-h1{{margin:0;font-family:Satoshi;font-weight:900;font-size:118px;line-height:.9}}
-.base{{display:flex;justify-content:space-between;align-items:baseline;font-size:28px;font-weight:500;border-top:2px solid #000;padding-top:20px}}
-</style></head><body>
-<div class="texto"><div class="gato">{GATO}</div>
-<h1>{grande}</h1>
-<div class="base"><span>{t['cidade']}</span></div></div>
-<div class="trabalho"></div>
+.mono{{font-family:Departure;letter-spacing:.08em}}
+"""
+
+
+def cartao_site(titulo, t):
+    """Cartão no alumínio do site. Na página principal o título é o nome; nas outras, o nome da página."""
+    eh_nome = titulo == "CARLOS GOUVEIA"
+    grande = "CARLOS<br>GOUVEIA" if eh_nome else html.escape(titulo)
+    tamanho = 128 if eh_nome else (150 if len(titulo) <= 9 else 116)
+    linha_nome = "" if eh_nome else '<div class="nome mono">CARLOS GOUVEIA</div>'
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{BASE}
+body{{background:#c4c7c9;color:#000;padding:56px 72px 48px;display:flex;flex-direction:column}}
+.pontos{{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.4px);background-size:18px 18px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 50%,#000 100%);mask-image:linear-gradient(180deg,transparent 50%,#000 100%)}}
+.topo{{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:24px}}
+.meio{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px}}
+.nome{{font-size:26px;letter-spacing:.3em}}
+h1{{margin:0;font-family:Satoshi;font-weight:900;font-size:{tamanho}px;line-height:.92;letter-spacing:-.02em;margin-left:-4px}}
+.base{{display:flex;justify-content:space-between;align-items:baseline;font-size:24px;letter-spacing:.14em}}
+.cidade{{font-size:20px;color:#2b2f33}}
+</style></head><body><div class="pontos"></div>
+<div class="topo"><div class="gato">{GATO}</div></div>
+<div class="meio">{linha_nome}<h1>{grande}</h1></div>
+<div class="base mono"><span class="cidade">{t['cidade']}</span></div>
 </body></html>"""
 
 
 def titulo_da_pagina(doc):
-    """'Carlos Gouveia | arcanospeedruns' -> 'CARLOS GOUVEIA'."""
+    """'Contato | Carlos Gouveia' -> 'CONTATO'; 'Carlos Gouveia | arcanospeedruns' -> 'CARLOS GOUVEIA'."""
     m = re.search(r'<meta property="og:title" content="([^"]*)"', doc)
     partes = [x.strip() for x in html.unescape(m.group(1) if m else "Carlos Gouveia").split("|")]
     t = next((x for x in partes if x.lower() != "arcanospeedruns"), "Carlos Gouveia")
-    return t.upper()
+    return "SOBRE MIM" if t.lower() in ("sobre", "sobre mim") else t.upper()
 
 
 def main():

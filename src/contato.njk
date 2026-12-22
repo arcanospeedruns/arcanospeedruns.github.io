@@ -1,0 +1,47 @@
+---
+layout: base.njk
+pagination: { data: idiomas, size: 1, alias: idioma, addAllPagesToCollections: true }
+permalink: "{{ '/en' if idioma == 'en' }}/contato.html"
+caminho: "/contato.html"
+ogImagem: "/og.png"
+preload: ["/fonts/satoshi-900.woff2"]
+corpo: "indice-pg contato-amarelo"
+scripts: ["/onda.js"]
+topo: "normal"
+pagina: "contato"
+meta:
+  pt:
+    titulo: "Contato | Carlos Gouveia"
+    descricao: "Contato de Carlos Gouveia."
+    ogTitulo: "Contato | Carlos Gouveia"
+    ogDescricao: "E-mail, LinkedIn e GitHub."
+  en:
+    titulo: "Contact me | Carlos Gouveia"
+    descricao: "Contact Carlos Gouveia."
+    ogTitulo: "Contact me | Carlos Gouveia"
+    ogDescricao: "E-mail, LinkedIn and GitHub."
+---
+  <canvas id="onda" data-tela-cheia aria-hidden="true"></canvas>
+
+  <div class="conteudo">
+    {% include "topo.njk" %}
+
+    <main class="contato-pg">
+      <figure class="foto">
+        <img src="{% tr %}foto.webp<!--en-->../foto.webp{% endtr %}" alt="{% tr %}Foto de Carlos Gouveia<!--en-->Photo of Carlos Gouveia{% endtr %}" width="640" height="640" decoding="async" fetchpriority="high">
+      </figure>
+
+      <div class="contato-info">
+        <h1>{% tr %}CONTATO<!--en-->CONTACT ME{% endtr %}</h1>
+        <p class="papel">{% tr %}O melhor jeito de falar comigo é por e-mail.<!--en-->The best way to reach me is by e-mail.{% endtr %}</p>
+
+        <a class="email" href="mailto:arcanospeedruns@gmail.com">ARCANOSPEEDRUNS@GMAIL.COM</a>
+
+        <ul class="canais">
+          <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/carloslnly">linkedin.com/in/carloslnly</a></li>
+          <li><span class="mono">GitHub</span><a href="https://github.com/arcanospeedruns">github.com/arcanospeedruns</a></li>
+          <li><span class="mono">{% tr %}Cidade<!--en-->City{% endtr %}</span><span>{% tr %}São Paulo, SP<!--en-->São Paulo, Brazil{% endtr %}</span></li>
+        </ul>
+      </div>
+    </main>
+  </div>

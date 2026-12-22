@@ -1,0 +1,121 @@
+---
+layout: base.njk
+pagination: { data: idiomas, size: 1, alias: idioma, addAllPagesToCollections: true }
+permalink: "{{ '/en' if idioma == 'en' }}/sobre.html"
+caminho: "/sobre.html"
+titulo: "Carlos Gouveia | Sobre"
+ogTitulo: "Carlos Gouveia"
+ogImagem: "/og.png"
+preload: ["/fonts/satoshi-900.woff2"]
+corpo: "indice-pg"
+scripts: ["/onda.js"]
+topo: "normal"
+pagina: "sobre"
+meta:
+  pt:
+    descricao: "Sobre Carlos Gouveia: estudos, experiência e o que está construindo."
+    ogDescricao: "Estudos, experiência e o que estou construindo."
+  en:
+    descricao: "About Carlos Gouveia: studies, experience and current project."
+    ogDescricao: "Studies, experience and what I am building."
+---
+  <div class="conteudo">
+    {% include "topo.njk" %}
+
+    <main>
+      <div class="cabeca">
+        <canvas id="onda" aria-hidden="true"></canvas>
+        <div>
+          <h1>CARLOS GOUVEIA</h1>
+          <p class="papel">{% tr %}Estudo Ciência da Computação na PUC-SP e sou formado em Análise e Desenvolvimento de Sistemas. Agora estou construindo um <a href="https://github.com/arcanospeedruns/pdv-fullstack">sistema de ponto de venda</a> em Python e PostgreSQL.<!--en-->I study Computer Science at PUC-SP and hold a degree in Systems Analysis and Development. Right now I am building a <a href="https://github.com/arcanospeedruns/pdv-fullstack">point of sale system</a> with Python and PostgreSQL.{% endtr %}</p>
+        </div>
+        <dl class="ficha">
+          <dt>{% tr %}Localização<!--en-->Location{% endtr %}</dt><dd>{% tr %}São Paulo, SP<!--en-->São Paulo, Brazil{% endtr %}</dd>
+          <dt>{% tr %}Idiomas<!--en-->Languages{% endtr %}</dt><dd>{% tr %}Português e inglês fluente<!--en-->Portuguese and fluent English{% endtr %}</dd>
+        </dl>
+      </div>
+
+      <!-- Para adicionar um item, copie uma <li class="linha"> dentro da seção certa. -->
+
+      <section class="secao" aria-labelledby="s-exp">
+        <h2 id="s-exp">{% tr %}EXPERIÊNCIA<!--en-->EXPERIENCE{% endtr %}</h2>
+        <ul class="compacta">
+          <li class="linha">
+            <strong>{% tr %}ANÁLISE DE DADOS<!--en-->DATA ANALYSIS{% endtr %}</strong>
+            <p><span class="onde">{% tr %}Cignamed, estágio em pesquisa clínica<!--en-->Cignamed, clinical research internship{% endtr %}</span>{% tr %}Dashboards e aplicações web para a equipe de pesquisa, e um pipeline em Python que juntou três bases de um estudo clínico e levou um processo de dois meses para dois minutos.<!--en-->Dashboards and web apps for the research team, and a Python pipeline that merged three clinical study databases and took a process from two months to two minutes.{% endtr %}</p>
+            <span class="quando mono">{% tr %}MAI – OUT 2026<!--en-->MAY – OCT 2026{% endtr %}</span>
+          </li>
+          <li class="linha">
+            <strong>{% tr %}PRODUTO E DADOS<!--en-->PRODUCT AND DATA{% endtr %}</strong>
+            <p><span class="onde">{% tr %}OrderHub, freelance<!--en-->OrderHub, freelance{% endtr %}</span>{% tr %}Regras de negócio, documentação funcional e acompanhamento de testes de um produto em fase alfa, com time internacional.<!--en-->Business rules, functional documentation and test follow-up for a product in alpha, with an international team.{% endtr %}</p>
+            <span class="quando mono">{% tr %}MAR – JUL 2025<!--en-->MAR – JUL 2025{% endtr %}</span>
+          </li>
+          <li class="linha">
+            <strong>{% tr %}GERÊNCIA DE PROJETOS<!--en-->PROJECT MANAGEMENT{% endtr %}</strong>
+            <p><span class="onde">{% tr %}BlazingBoost, freelance<!--en-->BlazingBoost, freelance{% endtr %}</span>{% tr %}Coordenação de duas equipes de seis pessoas, atendendo 30 clientes ao mesmo tempo, em inglês.<!--en-->Coordinated two teams of six people serving 30 clients at a time, in English.{% endtr %}</p>
+            <span class="quando mono">{% tr %}JAN – DEZ 2025<!--en-->JAN – DEC 2025{% endtr %}</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao" aria-labelledby="s-comp">
+        <h2 id="s-comp">{% tr %}TECNOLOGIAS<!--en-->TECHNOLOGIES{% endtr %}</h2>
+        <ul class="compacta">
+          <li class="linha">
+            <strong>{% tr %}CÓDIGO<!--en-->CODE{% endtr %}</strong>
+            <p>{% tr %}Python, JavaScript, TypeScript, React e FastAPI<!--en-->Python, JavaScript, TypeScript, React and FastAPI{% endtr %}</p>
+          </li>
+          <li class="linha">
+            <strong>{% tr %}DADOS<!--en-->DATA{% endtr %}</strong>
+            <p>{% tr %}SQL, PostgreSQL, BigQuery, pandas e Power BI<!--en-->SQL, PostgreSQL, BigQuery, pandas and Power BI{% endtr %}</p>
+          </li>
+          <li class="linha">
+            <strong>{% tr %}FERRAMENTAS<!--en-->TOOLS{% endtr %}</strong>
+            <p>{% tr %}Git, GitHub Actions, Docker e pytest<!--en-->Git, GitHub Actions, Docker and pytest{% endtr %}</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao" aria-labelledby="s-form">
+        <h2 id="s-form">{% tr %}FORMAÇÃO<!--en-->EDUCATION{% endtr %}</h2>
+        <ul class="compacta">
+          <li class="linha">
+            <strong>{% tr %}CIÊNCIA DA COMPUTAÇÃO<!--en-->COMPUTER SCIENCE{% endtr %}</strong>
+            <p>{% tr %}PUC-SP, bacharelado<!--en-->PUC-SP, bachelor’s degree{% endtr %}</p>
+            <span class="quando mono">2023 – 2027</span>
+          </li>
+          <li class="linha">
+            <strong>{% tr %}ANÁLISE E DESENV. DE SISTEMAS<!--en-->SYSTEMS ANALYSIS AND DEV.{% endtr %}</strong>
+            <p>{% tr %}Anhembi Morumbi, tecnólogo<!--en-->Anhembi Morumbi, associate degree{% endtr %}</p>
+            <span class="quando mono">2022 – 2024</span>
+          </li>
+          <li class="linha">
+            <strong>{% tr %}DESIGN GRÁFICO<!--en-->GRAPHIC DESIGN{% endtr %}</strong>
+            <p>{% tr %}Etec Carlos de Campos, técnico<!--en-->Etec Carlos de Campos, technical course{% endtr %}</p>
+            <span class="quando mono">2023 – 2024</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="secao" aria-labelledby="s-vol">
+        <h2 id="s-vol">{% tr %}VOLUNTARIADO<!--en-->VOLUNTEERING{% endtr %}</h2>
+        <ul class="compacta">
+          <li class="linha">
+            <strong>{% tr %}VOLUNTÁRIO<!--en-->VOLUNTEER{% endtr %}</strong>
+            <p><span class="onde">Confraria dos Miados e Latidos</span>{% tr %}Apoio no transporte e no processo de adoção de animais.<!--en-->Helped with animal transport and the adoption process.{% endtr %}</p>
+            <span class="quando mono">{% tr %}JUN – AGO 2025<!--en-->JUN – AUG 2025{% endtr %}</span>
+          </li>
+          <li class="linha">
+            <strong>COMMUNITY MANAGER</strong>
+            <p><span class="onde">{% tr %}CAPE PUC-SP, centro acadêmico<!--en-->CAPE PUC-SP, student association{% endtr %}</span>{% tr %}Produção de material gráfico e apoio na gestão das redes sociais.<!--en-->Produced graphic materials and helped manage social media.{% endtr %}</p>
+            <span class="quando mono">JAN – JUN 2024</span>
+          </li>
+        </ul>
+      </section>
+
+      <p class="contato"><a class="botao mono" href="portfolio.html">{% tr %}VER PROJETOS<!--en-->SEE PROJECTS{% endtr %}</a></p>
+
+    </main>
+
+    <p class="rodape mono"><span>SÃO PAULO, 2026</span></p>
+  </div>
